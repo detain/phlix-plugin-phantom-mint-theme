@@ -469,7 +469,7 @@ final class SecurityAuditCheckTest extends TestCase
     /**
      * The exact 2026-08-06 finding, replayed against a synthetic lock pinning
      * squizlabs/php_codesniffer at an affected version (this repo's real
-     * committed lock carries the fixed 3.13.6 in require-dev). Plant an advisory that names
+     * committed lock carries 4.0.4 in require-dev). Plant an advisory that names
      * it at that version and the gate must go RED with the CVE verbatim; remove
      * the advisory and the same lock goes GREEN.
      */
@@ -487,7 +487,7 @@ final class SecurityAuditCheckTest extends TestCase
                     'squizlabs/php_codesniffer' => [[
                         'advisoryId'       => 'PKSA-vvvv-wwww-xxxx',
                         'packageName'      => 'squizlabs/php_codesniffer',
-                        'affectedVersions' => '<3.13.6|>=4.0.0,<4.0.2',
+                        'affectedVersions' => '<=3.13.5|>=4.0.0,<4.0.2',
                         'title'            => 'OS command injection in the diff/report writer',
                         'cve'              => 'CVE-2026-67434',
                         'link'             => 'https://github.com/advisories/GHSA-hmqg-cxww-wqhq',
@@ -504,7 +504,7 @@ final class SecurityAuditCheckTest extends TestCase
             $result['output'],
         );
         self::assertStringContainsString(
-            'squizlabs/php_codesniffer [require-dev] locked at 4.0.1 (affected: <3.13.6|>=4.0.0,<4.0.2)',
+            'squizlabs/php_codesniffer [require-dev] locked at 4.0.1 (affected: <=3.13.5|>=4.0.0,<4.0.2)',
             $result['output'],
         );
         self::assertStringContainsString('[HIGH] CVE-2026-67434 — OS command injection', $result['output']);
