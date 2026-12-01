@@ -145,6 +145,7 @@ under **Settings → Appearance**. None of the three steps implies the next.
 
 - PHP 8.3 or higher
 - Phlix server 0.44.0 or higher
+- detain/phlix-shared 0.54.x (constraint `^0.54.0`)
 - PSR Container 1.1 or 2.0
 
 ## Development
