@@ -87,9 +87,22 @@ These duplicates are load-bearing, not decorative: if you raise `--bg` you
 must raise `--color-bg` in the same edit, or the un-migrated components keep
 the old color underneath the new theme. The four status aliases
 (`--color-error*` and friends) are omitted on purpose — this theme overrides no
-status colors, so the aliases correctly fall through to the midnight base. The
-remaining thirteen `--color-*` names on the allowlist have no `var()`
-consumers at all; setting them would be a no-op, so they stay omitted.
+status colors, so the aliases correctly fall through to the midnight base.
+Of the remaining thirteen `--color-*` names on the allowlist, the 2026-12-04
+re-census at `phlix-ui` origin/master `14eb7ca8` (component-only — exact-form
+`var(--NAME)` reads in `phlix-ui`'s `src` tree, `*.vue` / `*.ts`, excluding
+the `deadColorTokens.test.ts` pin literals and the dev-only `swatches.html`
+page) finds ten with no shipped-SPA read site in any form and three with live
+readers: `--color-text-secondary` (8 sites — `SyncPlayPage`,
+`ParentalControlsPage`, admin `UpdateAvailableBanner`), `--color-primary`
+(3 shipped-SPA photo-page sites, plus the dev-only preview page) and
+`--color-error-bg` (2 sites in `ParentalControlsPage`). Phantom Mint re-hues
+`--accent` and `--text-muted`, so in the browser the first two aliases follow
+Mint's own values through midnight's `phlix-tokens` `src/css/colors.css`
+`var()` chains; `--color-error-bg` follows midnight's unchanged error ramp.
+Only the server wire map keeps all thirteen as midnight's literals — the
+ship-set-vs-consumed-set seam the phantom-violet README documents. So all
+thirteen stay omitted.
 
 ## Installation
 
