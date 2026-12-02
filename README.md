@@ -88,7 +88,7 @@ must raise `--color-bg` in the same edit, or the un-migrated components keep
 the old color underneath the new theme. The four status aliases
 (`--color-error*` and friends) are omitted on purpose — this theme overrides no
 status colors, so the aliases correctly fall through to the midnight base.
-Of the remaining thirteen `--color-*` names on the allowlist, the 2026-12-04
+Of the remaining thirteen `--color-*` names on the allowlist, the 2026-12-02
 re-census at `phlix-ui` origin/master `14eb7ca8` (component-only — exact-form
 `var(--NAME)` reads in `phlix-ui`'s `src` tree, `*.vue` / `*.ts`, excluding
 the `deadColorTokens.test.ts` pin literals and the dev-only `swatches.html`
