@@ -121,19 +121,28 @@ final class PhantomMintPlugin implements LifecycleInterface, ThemeSourceInterfac
                     '--surface-glass-strong' => 'rgba(3, 8, 10, 0.88)',
 
                     // Text ramp - cool mint-tinted whites down to the faint tier.
-                    // Cured [S-themes-01]: --text-faint is AA-bound ink, not a
-                    // decorative carve-out. The shipped SPA reads it as hint
-                    // copy on --bg/--surface (phlix-ui LoginForm, SignupForm,
-                    // divider rows) and as ::placeholder ink on --surface-2
-                    // plus the modal input ground (--surface composited at 80
-                    // percent over --surface-2); WCAG 1.4.3 grants
-                    // placeholders no exemption. The old #374a47 measured
-                    // 2.14/2.03 on the auth grounds; #6f8680 clears AA on
-                    // every painted ground (5.18 bg / 4.91 surface / 4.55
-                    // surface-2 / 4.84 modal composite) and keeps strict ramp
-                    // order below --text-subtle. The midnight-parity carve-out
-                    // argument is retired: this is now the family-correct
-                    // value. Pinned in tests/TokenContrastTest.php.
+                    // Cured [S-themes-01] (evidence corrected in fix1):
+                    // the ui paints --text-faint today as the
+                    // --surface-2 command-palette placeholder (phlix-ui
+                    // CommandPalette.vue .phlix-cmdk__input::placeholder
+                    // - the real surface-2 defect this cure fixes) and
+                    // as IndexRail empty-state ink on --bg. Hint/caption
+                    // sites (SignupForm, SyncPlayModal, admin LogsPage)
+                    // read --text-subtle, and ui
+                    // tokens/contrast.test.ts still marks --text-faint
+                    // WCAG-exempt; the --surface, opaque --surface-2
+                    // and modal-composite pins in the test are
+                    // DEFENSIVE coverage for the moment that law-sync
+                    // lands. The old #374a47 measured 2.14 on --bg
+                    // (2.03 on --surface); #6f8680 clears AA on every
+                    // asserted ground (5.18 bg / 4.91 surface / 4.55
+                    // surface-2 / 4.84 modal composite) and keeps
+                    // strict ramp order below --text-subtle. Estate-
+                    // consistent choice, not yet a family ruling:
+                    // built-in bases still carry their old ~2:1 faint
+                    // tier pending the ui law-sync, but this value is
+                    // unconditionally stronger than the decorative rung
+                    // it replaces. Pinned in tests/TokenContrastTest.php.
                     '--text'               => '#e8f4f0',
                     '--text-muted'         => '#8fa8a4',
                     '--text-subtle'        => '#77928c',
