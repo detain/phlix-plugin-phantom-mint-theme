@@ -49,7 +49,7 @@ can be diffed directly against the served token payload from `providedThemes()`.
 | `--text` | `#e8f4f0` | Primary text — high contrast mint-tinted white |
 | `--text-muted` | `#8fa8a4` | Secondary text |
 | `--text-subtle` | `#77928c` | Tertiary text |
-| `--text-faint` | `#374a47` | Disabled/hint text |
+| `--text-faint` | `#6f8680` | Hint/placeholder ink - AA-bound on painted grounds (5.18:1 on --bg) |
 | `--text-on-accent` | `#001a12` | Dark ink painted on accent-filled surfaces — a different role from `--accent-text`, which is mint-on-dark |
 
 ### Border Colors

@@ -120,21 +120,24 @@ final class PhantomMintPlugin implements LifecycleInterface, ThemeSourceInterfac
                     '--surface-glass'      => 'rgba(8, 17, 19, 0.65)',
                     '--surface-glass-strong' => 'rgba(3, 8, 10, 0.88)',
 
-                    // Text ramp — cool mint-tinted whites down to the faint tier.
-                    // KNOWN LIMITATION (measured): --text-faint #374a47 lands at
-                    // 2.14:1 on --bg and 2.03:1 on --surface — below the 4.5:1
-                    // AA floor for body copy. The shipped SPA reads it via
-                    // var(--text-faint) for hint/disabled copy (phlix-ui
-                    // LoginForm, SyncPlayModal). The base it extends is the same
-                    // tier (midnight ships #463d33 at 1.98:1 on #000000), so
-                    // lifting mint alone breaks family parity — the value move
-                    // is an owner-gated family decision, tracked in the
-                    // internal review ledger (not shipped); the measurements
-                    // above are the evidence. Do not silently re-tune it here.
+                    // Text ramp - cool mint-tinted whites down to the faint tier.
+                    // Cured [S-themes-01]: --text-faint is AA-bound ink, not a
+                    // decorative carve-out. The shipped SPA reads it as hint
+                    // copy on --bg/--surface (phlix-ui LoginForm, SignupForm,
+                    // divider rows) and as ::placeholder ink on --surface-2
+                    // plus the modal input ground (--surface composited at 80
+                    // percent over --surface-2); WCAG 1.4.3 grants
+                    // placeholders no exemption. The old #374a47 measured
+                    // 2.14/2.03 on the auth grounds; #6f8680 clears AA on
+                    // every painted ground (5.18 bg / 4.91 surface / 4.55
+                    // surface-2 / 4.84 modal composite) and keeps strict ramp
+                    // order below --text-subtle. The midnight-parity carve-out
+                    // argument is retired: this is now the family-correct
+                    // value. Pinned in tests/TokenContrastTest.php.
                     '--text'               => '#e8f4f0',
                     '--text-muted'         => '#8fa8a4',
                     '--text-subtle'        => '#77928c',
-                    '--text-faint'         => '#374a47',
+                    '--text-faint'         => '#6f8680',
                     '--text-on-accent'     => '#001a12',
 
                     // Borders — mint-tinted, from default to emphasized dividers.
