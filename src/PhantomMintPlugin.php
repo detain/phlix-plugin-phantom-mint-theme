@@ -149,7 +149,19 @@ final class PhantomMintPlugin implements LifecycleInterface, ThemeSourceInterfac
                     '--text-faint'         => '#6f8680',
                     '--text-on-accent'     => '#001a12',
 
-                    // Borders — mint-tinted, from default to emphasized dividers.
+                    // Borders — mint-tinted dividers, default to emphasized; boundary law carried by the
+                    // contrast twin tests/TokenContrastTest.php [S-themes-22].
+                    // Measured on the seven graded grounds, --border sits
+                    // 1.12..1.39:1 and --border-strong 1.56..1.94:1 — below WCAG 1.4.11's
+                    // 3:1 non-text floor on every ground. phlix-ui paints the
+                    // tiers as elevation seams (var(--border) rules,
+                    // var(--border-strong) card and menu outlines) while its
+                    // src/tokens/contrast.test.ts designates --border* as
+                    // decoration; this palette keeps the hairline posture, the
+                    // ramp stays strict (subtle < border < strong), and every
+                    // sub-floor pair is stated as BOUNDARY_DEBT in the twin —
+                    // an owner-gated 3:1 lift of --border-strong reddens that
+                    // debt law into positive law the moment it lands.
                     '--border'             => '#1a2d2b',
                     '--border-subtle'      => '#0f1d1b',
                     '--border-strong'      => '#2a4542',
